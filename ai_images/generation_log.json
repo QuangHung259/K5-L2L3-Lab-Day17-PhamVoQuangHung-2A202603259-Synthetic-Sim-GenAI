@@ -1,0 +1,223 @@
+{
+ "model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+ "scheduler": "DPMSolverMultistep",
+ "steps": 30,
+ "guidance": 7.5,
+ "size": [
+  768,
+  432
+ ],
+ "negative_prompt": "cartoon, painting, illustration, 3d render, deformed, distorted, blurry, extra limbs, bad anatomy, duplicate, text, watermark, logo, aerial view, top-down view",
+ "images": [
+  {
+   "file": "g1_01.png",
+   "group": "g1",
+   "seed": 1000,
+   "prompt": "dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g1_02.png",
+   "group": "g1",
+   "seed": 1001,
+   "prompt": "dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g1_03.png",
+   "group": "g1",
+   "seed": 1002,
+   "prompt": "dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g1_04.png",
+   "group": "g1",
+   "seed": 1003,
+   "prompt": "dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g1_05.png",
+   "group": "g1",
+   "seed": 1004,
+   "prompt": "dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g1_06.png",
+   "group": "g1",
+   "seed": 1005,
+   "prompt": "dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g1_07.png",
+   "group": "g1",
+   "seed": 1006,
+   "prompt": "dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g2_01.png",
+   "group": "g2",
+   "seed": 2000,
+   "prompt": "dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g2_02.png",
+   "group": "g2",
+   "seed": 2001,
+   "prompt": "dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g2_03.png",
+   "group": "g2",
+   "seed": 2002,
+   "prompt": "dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g2_04.png",
+   "group": "g2",
+   "seed": 2003,
+   "prompt": "dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g2_05.png",
+   "group": "g2",
+   "seed": 2004,
+   "prompt": "dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g2_06.png",
+   "group": "g2",
+   "seed": 2005,
+   "prompt": "dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g2_07.png",
+   "group": "g2",
+   "seed": 2006,
+   "prompt": "dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g3_01.png",
+   "group": "g3",
+   "seed": 3000,
+   "prompt": "dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g3_02.png",
+   "group": "g3",
+   "seed": 3001,
+   "prompt": "dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g3_03.png",
+   "group": "g3",
+   "seed": 3002,
+   "prompt": "dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g3_04.png",
+   "group": "g3",
+   "seed": 3003,
+   "prompt": "dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g3_05.png",
+   "group": "g3",
+   "seed": 3004,
+   "prompt": "dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g3_06.png",
+   "group": "g3",
+   "seed": 3005,
+   "prompt": "dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g3_07.png",
+   "group": "g3",
+   "seed": 3006,
+   "prompt": "dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g4_01.png",
+   "group": "g4",
+   "seed": 4000,
+   "prompt": "dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g4_02.png",
+   "group": "g4",
+   "seed": 4001,
+   "prompt": "dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g4_03.png",
+   "group": "g4",
+   "seed": 4002,
+   "prompt": "dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g4_04.png",
+   "group": "g4",
+   "seed": 4003,
+   "prompt": "dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g4_05.png",
+   "group": "g4",
+   "seed": 4004,
+   "prompt": "dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g4_06.png",
+   "group": "g4",
+   "seed": 4005,
+   "prompt": "dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g4_07.png",
+   "group": "g4",
+   "seed": 4006,
+   "prompt": "dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g5_01.png",
+   "group": "g5",
+   "seed": 5000,
+   "prompt": "dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g5_02.png",
+   "group": "g5",
+   "seed": 5001,
+   "prompt": "dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g5_03.png",
+   "group": "g5",
+   "seed": 5002,
+   "prompt": "dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g5_04.png",
+   "group": "g5",
+   "seed": 5003,
+   "prompt": "dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g5_05.png",
+   "group": "g5",
+   "seed": 5004,
+   "prompt": "dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g5_06.png",
+   "group": "g5",
+   "seed": 5005,
+   "prompt": "dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk, wide angle, eye level, realistic photo, highly detailed, 4k"
+  },
+  {
+   "file": "g5_07.png",
+   "group": "g5",
+   "seed": 5006,
+   "prompt": "dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk, wide angle, eye level, realistic photo, highly detailed, 4k"
+  }
+ ]
+}

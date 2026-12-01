@@ -1,7 +1,25 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+- Model / công cụ: Stable Diffusion 1.5 (`stable-diffusion-v1-5/stable-diffusion-v1-5`, giấy phép CreativeML OpenRAIL-M) qua thư viện `diffusers` trên Google Colab (GPU T4). Scheduler DPMSolverMultistep, 30 bước, guidance 7.5, ảnh 768×432, seed cố định `1000 × số nhóm + i` (chi tiết từng ảnh trong `ai_images/generation_log.json`). Nhãn nháp bằng YOLOv8x (COCO: person → `person`, car/truck → `car`, bus → `bus`, conf ≥ 0.3, bỏ box < 20 px), sau đó rà tay từng ảnh rồi lưu `ai_images/boxes.xml` (CVAT 1.1). Thử chạy trên laptop (Ryzen 7 3700U, 7 GB RAM, không GPU, có LCM-LoRA 6 bước) nhưng mất ~9,5 phút/ảnh và hết bộ nhớ nên chuyển sang Colab.
+- Prompt (ghi các prompt đã dùng): mỗi prompt được nối thêm hậu tố `, wide angle, eye level, realistic photo, highly detailed, 4k`. So với prompt gợi ý, mình thêm `from inside a car` để giữ góc nhìn dashcam, và thêm chi tiết (xe buýt màu trắng, người cầm ô, nhà ống…).
+  - Negative prompt (chung): `cartoon, painting, illustration, 3d render, deformed, distorted, blurry, extra limbs, bad anatomy, duplicate, text, watermark, logo, aerial view, top-down view`
+  - G1: `dashcam photo from inside a car, Vietnamese residential street, small child stepping out from behind a parked white bus, cars parked along the road`
+  - G2: `dashcam photo from inside a car, Hanoi street at night, heavy rain, pedestrian with umbrella crossing the road, wet road reflections, street lights, cars ahead`
+  - G3: `dashcam photo from inside a car, narrow Vietnamese alley, parked cars, people walking, daytime, tube houses`
+  - G4: `dashcam photo from inside a car, Vietnamese road in dense fog, bus and cars ahead, person walking on roadside`
+  - G5: `dashcam photo from inside a car, crowded Vietnamese city street at rush hour, city buses, cars, pedestrians on sidewalk`
+- Số ảnh sinh ra: 35 (7 ảnh × 5 nhóm)            Số ảnh giữ lại: 26 (G1: 5, G2: 5, G3: 6, G4: 4, G5: 6)
+  - Ảnh loại (9): `g1_03` đường trống, không có đối tượng chính; `g1_07` cận cảnh xe van, không ra góc dashcam; `g2_05` nhòe chuyển động, vật thể biến dạng; `g2_07` chỉ còn bokeh đèn và hạt mưa trên kính, không nhận ra vật; `g3_01` ngõ trống; `g4_01`, `g4_04`, `g4_05` đường sương mù trống, lặp lại nhau; `g5_06` xe đỏ phía trước bị "chảy" và dính vào xe bên cạnh.
+  - Giữ lại 3 ảnh không có vật cần gán (`g2_02`, `g4_02`, `g4_06`) làm mẫu nền (negative) cho cảnh mưa đêm và sương mù.
+  - Nhãn: 128 box (person 16, car 104, bus 8). Trong đó 33 box `occluded`, 18 box `truncated`. So với nhãn YOLO: xóa 6 box sai (cụm xe máy bị gán `car`, 3 box trùng, 1 vật lạ bị gán `person`), đổi 1 xe van từ `bus` → `car` (`g4_03`), chỉnh 2 box người lái xe máy cho chỉ bao người, thêm 12 box YOLO bỏ sót (người đi xe đạp ở `g5_07`, người đi bộ nhỏ ở `g1_01`, xe bị che ở `g5_01`, `g5_04`…).
 - Lỗi thường gặp ở ảnh AI:
+  - **Không làm theo ý chính của prompt.** G1 không có ảnh nào có trẻ em bước ra từ sau xe buýt (chỉ có xe buýt hoặc van đỗ ven đường). G2 có mưa, đường ướt rất đẹp nhưng không có người băng qua đường. G4 có sương mù nhưng 5/7 ảnh là đường trống, "bus and cars ahead, person" bị bỏ qua. SD 1.5 ưu tiên khung cảnh, bỏ qua quan hệ không gian giữa các vật ("behind", "crossing").
+  - **Người rất ít và nhỏ.** Chỉ 16 box `person` trên 26 ảnh, chủ yếu ở G5. Hiếm có người đi bộ ở gần camera, đúng là lớp mà bài toán cần nhất.
+  - **Vật thể biến dạng:** xe "chảy" vào nhau (`g5_06`), xe máy và người dính thành một khối (`g5_03`), biển số và chữ trên biển hiệu là ký tự vô nghĩa, xe có hình dáng lai giữa van và buýt nên khó chọn lớp (`g1_02`, `g4_03`, `g5_04`).
+  - **Phong cách ảnh nghệ thuật** thay vì camera hành trình: G2 có vệt đèn phơi sáng dài, bokeh, màu neon bão hòa. Nhiều ảnh góc thấp như chụp từ mặt đường (`g2_01`, `g2_02`).
+  - **Ít bối cảnh Việt Nam:** nhà và xe trông giống Đông Nam Á chung chung; xe máy (đặc trưng giao thông VN) chỉ xuất hiện rõ ở G5.
+  - **YOLO gán nhãn nháp** nhầm cụm xe máy thành `car`, sinh box trùng, bỏ sót người nhỏ hoặc bị che, nên bắt buộc phải rà tay.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - **Hơn:** texture, ánh sáng và đường ướt chân thật hơn nhiều (mưa đêm ở G2 rõ hơn hẳn mọi ảnh CARLA). Bối cảnh đa dạng (ngõ, phố đông, đường đèo sương mù). Mật độ giao thông cao và tự nhiên ở G5 (tới 20 xe/ảnh), trong khi CARLA hầu như chỉ có xe buýt và một người. Không có lỗi xuyên mô hình như xe buýt cắm vào tường.
+  - **Kém:** không kiểm soát được bố cục. Không đặt được người ở vị trí và mức che khuất mong muốn, trong khi CARLA đặt chính xác xe buýt ở 10–12 m và người trước xe. Không có nhãn sẵn: CARLA cho box, mask, visibility chính xác đến từng pixel, còn ảnh AI phải gán nhãn nháp bằng detector rồi sửa tay, mất thời gian và vẫn có thể sai. Vật thể có thể biến dạng mà không có ground truth để kiểm tra. Không có depth, LiDAR hay chuỗi frame liên tục. Ảnh không lặp lại được nếu đổi model hoặc phiên bản thư viện (dù đã cố định seed).
+  - **Kết luận:** ảnh AI hợp để bổ sung đa dạng bối cảnh và thời tiết (nền, đường ướt, sương, đô thị đông). Ca nguy hiểm cần kiểm soát hình học (trẻ em ló ra sau xe buýt) vẫn nên làm bằng CARLA đã sửa kịch bản, hoặc dùng SD kèm ControlNet/inpainting từ ảnh CARLA.
